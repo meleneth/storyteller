@@ -4,7 +4,7 @@ A deterministic, AST-aware toolkit for curating noisy Git development histories 
 
 ## Rule 1: WE DO NOT OPERATE ON REVISIONS WITH FAILING TESTS
 
-History curation must fail closed. Every source revision in scope and every synthesized revision must have a passing configured test suite, tied to its exact commit and test configuration. Missing, skipped, failed or unverifiable results are not passing results. No force or skip-test bypass. Read-only diagnostics needed to establish eligibility may inspect failing revisions; no curation or rewriting is allowed. Tests must run in isolated checkouts, with explicit operator-approved commands. Preserve original refs; publish only a verified candidate on a separate branch. The final Git tree must match the original tip exactly.
+History curation must fail closed. The current source revision (the exact committed tip from which curation starts) must have a nonempty test suite and zero failing tests. Missing, empty, failed or unverifiable test results deny eligibility. Historical intermediate revisions need not pass; their failures may be precisely the noise being curated. No force or skip-test bypass. Read-only eligibility diagnostics may inspect failing revisions. Run explicitly configured tests in isolated checkouts. Preserve original refs and publish candidates on separate branches; the final Git tree must match the original tip exactly. Candidate test validation is a separate proposed safeguard.
 
 ## Analysis
 
